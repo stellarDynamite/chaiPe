@@ -1,0 +1,926 @@
+:root {
+  /* Paytm Iconic Brand & Modern Fintech Palette */
+  --paytm-navy: #002970;
+  --paytm-navy-dark: #00194A;
+  --paytm-navy-light: #003B94;
+  --paytm-cyan: #00BAF2;
+  --paytm-cyan-hover: #00A6DA;
+  --paytm-cyan-subtle: rgba(0, 186, 242, 0.12);
+  --paytm-cyan-border: rgba(0, 186, 242, 0.35);
+
+  --bg-pure: #050B17;
+  --bg-surface: #0C162C;
+  --bg-elevated: #11203E;
+  --bg-card: rgba(12, 22, 44, 0.95);
+  --bg-card-hover: #16294F;
+
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-card: rgba(0, 186, 242, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.25);
+
+  --accent-yellow: #FFB800;
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --status-verified: #00BA74;
+  --status-verified-bg: rgba(0, 186, 116, 0.15);
+  --status-warning: #FFB800;
+  --status-warning-bg: rgba(255, 184, 0, 0.15);
+  --status-danger: #FF4757;
+  --status-danger-bg: rgba(255, 71, 87, 0.15);
+  --status-info: #00BAF2;
+  --status-info-bg: rgba(0, 186, 242, 0.15);
+
+  --focus-ring: 3px solid var(--paytm-cyan);
+  --touch-min: 48px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px -4px rgba(0, 25, 74, 0.45);
+  --shadow-glow: 0 0 20px rgba(0, 186, 242, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-pure);
+  background-image: 
+    radial-gradient(circle at 15% 10%, rgba(0, 41, 112, 0.4) 0%, transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(0, 186, 242, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(0, 25, 74, 0.5) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* App Container */
+.app-shell {
+  min-height: 100vh;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 12px 14px 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    max-width: 720px;
+    padding: 18px 20px 100px;
+    gap: 16px;
+  }
+}
+
+/* Paytm Simulation Banner */
+.demo-banner {
+  background: linear-gradient(135deg, rgba(0, 41, 112, 0.75) 0%, rgba(0, 25, 74, 0.85) 100%);
+  border: 1px solid var(--border-card);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-pill {
+  background: linear-gradient(135deg, var(--paytm-cyan) 0%, #0088CC 100%);
+  color: #00194A;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+/* Paytm Top Header Bar */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.brand-pay-badge {
+  background: var(--paytm-cyan);
+  color: #00194A;
+  padding: 1px 8px;
+  border-radius: 6px;
+  margin-left: 3px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  display: inline-block;
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--paytm-cyan);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.82rem;
+  border: 1px solid currentColor;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.badge-dormant {
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.badge-listening {
+  color: #00194A;
+  background: var(--paytm-cyan);
+  border-color: var(--paytm-cyan);
+  box-shadow: 0 0 12px rgba(0, 186, 242, 0.4);
+}
+
+.badge-processing {
+  color: var(--status-info);
+  border-color: var(--status-info);
+}
+
+.badge-verified {
+  color: var(--status-verified);
+  background: var(--status-verified-bg);
+  border-color: rgba(0, 186, 116, 0.4);
+}
+
+.badge-unverified {
+  color: var(--status-info);
+  background: var(--status-info-bg);
+  border-color: rgba(0, 186, 242, 0.4);
+}
+
+.badge-warning {
+  color: var(--status-warning);
+  background: var(--status-warning-bg);
+  border-color: rgba(255, 184, 0, 0.4);
+}
+
+.badge-blocked {
+  color: var(--status-danger);
+  background: var(--status-danger-bg);
+  border-color: rgba(255, 71, 87, 0.4);
+}
+
+/* Paytm Soundbox 4.0 Voice Assistant Card */
+.soundbox-card {
+  background: linear-gradient(135deg, #001F5C 0%, #002D80 50%, #001642 100%);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: 0 10px 30px -5px rgba(0, 25, 74, 0.6), var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.soundbox-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(0, 186, 242, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Animated Soundwave Visualizer Bars */
+.soundwave-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+}
+
+.soundwave-bar {
+  width: 4px;
+  height: 8px;
+  background-color: var(--paytm-cyan);
+  border-radius: 999px;
+  animation: soundwave 1.2s ease-in-out infinite alternate;
+}
+
+.soundwave-bar:nth-child(1) { animation-delay: 0.1s; height: 12px; }
+.soundwave-bar:nth-child(2) { animation-delay: 0.3s; height: 20px; }
+.soundwave-bar:nth-child(3) { animation-delay: 0.15s; height: 16px; }
+.soundwave-bar:nth-child(4) { animation-delay: 0.4s; height: 14px; }
+.soundwave-bar:nth-child(5) { animation-delay: 0.25s; height: 18px; }
+
+@keyframes soundwave {
+  0% { transform: scaleY(0.4); opacity: 0.6; }
+  100% { transform: scaleY(1.3); opacity: 1; }
+}
+
+/* Paytm 4-Grid Action Grid */
+.paytm-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.action-tile-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border-radius: var(--radius-md);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.action-tile-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.action-tile-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.action-tile-btn:hover .action-tile-icon {
+  transform: scale(1.06);
+}
+
+.action-tile-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Paytm Wallet / Account Balance Card */
+.wallet-card {
+  background: linear-gradient(135deg, #091733 0%, #0E244D 100%);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.wallet-balance-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+/* Cards & Layouts */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.card-highlight {
+  border-color: var(--paytm-cyan);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Buttons */
+.btn {
+  min-height: var(--touch-min);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #1B3260;
+  border-color: var(--paytm-cyan);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--paytm-cyan) 0%, #0099DD 100%);
+  color: #00194A;
+  border: none;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 186, 242, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1AD0FF 0%, var(--paytm-cyan) 100%);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: var(--status-danger-bg);
+  color: #FF707E;
+  border-color: rgba(255, 71, 87, 0.4);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(255, 71, 87, 0.3);
+}
+
+.btn-success {
+  background: var(--status-verified-bg);
+  color: var(--status-verified);
+  border-color: rgba(0, 186, 116, 0.4);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: rgba(0, 186, 116, 0.25);
+}
+
+/* Universal High-Contrast Accessible Close / Back to Home Button */
+.btn-close-universal {
+  min-height: 56px;
+  min-width: 112px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid #FFD60A;
+  background: #0F1D3A;
+  color: #FFFFFF;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.btn-close-universal:hover:not(:disabled) {
+  background: #FFD60A;
+  color: #00194A;
+}
+
+.subview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Giant Full-width Mic Button fallback */
+.giant-mic-btn {
+  width: 100%;
+  min-height: 80px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--paytm-cyan);
+  background: linear-gradient(135deg, var(--paytm-cyan) 0%, #0088CC 100%);
+  color: #00194A;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 6px 20px rgba(0, 186, 242, 0.35);
+}
+
+.giant-mic-btn.is-listening {
+  background: #00194A;
+  color: var(--paytm-cyan);
+  border-width: 3px;
+  box-shadow: 0 0 0 4px rgba(0, 186, 242, 0.35);
+}
+
+/* Horizontal Avatar Carousel (Recent People) */
+.people-carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.people-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  min-width: 68px;
+  transition: transform 0.15s ease;
+}
+
+.people-item:hover {
+  transform: translateY(-2px);
+}
+
+.people-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  position: relative;
+  border: 2px solid var(--border-subtle);
+}
+
+.people-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  max-width: 68px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tabs */
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.tab-btn {
+  min-height: var(--touch-min);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.tab-btn[aria-selected='true'] {
+  background: linear-gradient(135deg, var(--paytm-cyan) 0%, #0088CC 100%);
+  color: #00194A;
+  border-color: var(--paytm-cyan);
+  font-weight: 800;
+}
+
+/* Bottom Navigation Bar (Paytm Style) */
+.paytm-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(7, 14, 28, 0.94);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-card);
+  padding: 6px 12px 14px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 50;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .paytm-bottom-bar {
+    max-width: 720px;
+  }
+}
+
+.nav-dock-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+  min-width: 60px;
+}
+
+.nav-dock-btn[aria-selected='true'] {
+  color: var(--paytm-cyan);
+}
+
+.nav-dock-btn[aria-selected='true'] svg {
+  transform: scale(1.1);
+  color: var(--paytm-cyan);
+}
+
+.nav-dock-scan-btn {
+  margin-top: -24px;
+  background: linear-gradient(135deg, #00BAF2 0%, #002970 100%);
+  color: #FFFFFF;
+  border: 3px solid #070E1C;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(0, 186, 242, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-dock-scan-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 22px rgba(0, 186, 242, 0.75);
+}
+
+.nav-dock-scan-btn:focus-visible {
+  outline: 3px solid var(--paytm-cyan);
+  outline-offset: 2px;
+}
+
+/* Controls & Forms */
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.text-input {
+  flex: 1 1 200px;
+  min-height: var(--touch-min);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: #060E1D;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease;
+}
+
+.text-input:focus {
+  border-color: var(--paytm-cyan);
+  outline: none;
+}
+
+.text-input::placeholder {
+  color: var(--text-muted);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.toggle-tile {
+  min-height: var(--touch-min);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.toggle-tile[aria-pressed='true'] {
+  border-color: var(--paytm-cyan);
+  background: rgba(0, 41, 112, 0.45);
+}
+
+.toggle-pill {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #1A2845;
+  color: var(--text-secondary);
+}
+
+.toggle-tile[aria-pressed='true'] .toggle-pill {
+  background: var(--paytm-cyan);
+  color: #00194A;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sample-chip {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-card);
+  background: rgba(0, 41, 112, 0.35);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sample-chip:hover {
+  background: var(--paytm-cyan);
+  color: #00194A;
+  border-color: var(--paytm-cyan);
+}
+
+/* Transcript feed */
+.transcript-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.msg-bubble {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #070E1C;
+  font-size: 0.92rem;
+}
+
+.msg-chai {
+  border-color: rgba(0, 186, 242, 0.4);
+  background: rgba(0, 41, 112, 0.25);
+}
+
+.msg-user {
+  border-color: rgba(0, 186, 242, 0.3);
+  margin-left: 20px;
+}
+
+.msg-guardian {
+  border-color: rgba(0, 186, 116, 0.4);
+  background: rgba(0, 186, 116, 0.1);
+}
+
+.msg-meta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--paytm-cyan);
+  margin-bottom: 3px;
+}
+
+.msg-user .msg-meta {
+  color: #38BDF8;
+}
+
+.msg-guardian .msg-meta {
+  color: var(--status-verified);
+}
+
+/* Modal Bottom Sheets & Dialogs */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Speed / Multi-select buttons */
+.speed-group {
+  display: flex;
+  gap: 8px;
+}
+
+.speed-btn {
+  flex: 1;
+  min-height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.speed-btn[aria-pressed='true'] {
+  background: var(--paytm-cyan);
+  color: #00194A;
+  border-color: var(--paytm-cyan);
+  font-weight: 800;
+}
+
+/* Transaction List Item */
+.list-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #091325;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.15s ease;
+}
+
+.list-item:hover {
+  border-color: var(--border-card);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.range-slider {
+  width: 100%;
+  height: 38px;
+  accent-color: var(--paytm-cyan);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+.env.backup
+!.env.example
+*.log
+*.mov
+*.mp4
+.DS_Store
